@@ -1,0 +1,19 @@
+:root {
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #e0e0e0;
+    background-color: #1D1F21;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body, p {
+    margin: 0px;
+    padding: 0px;
+}
+
+a {
+    color: #ff983f;
+    font-weight: bold;
+}

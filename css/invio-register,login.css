@@ -1,0 +1,62 @@
+div.border-box{
+    position: relative;
+    top: 20%;
+    margin: auto;
+    width: 500px;
+    border: 3px outset #444648;
+    border-radius: 12px;
+    padding: 20px;
+    background-color: #2c2e30;
+}
+
+div.header-title{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+p.s-title {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+p.go-login{ align-self: center; }
+p.go-register{ align-self: center; }
+form.fill-in-form{ margin: 0px; }
+
+div.form-flexbox{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+input[type="text"], input[type=password]{
+    height: 35px;
+    width: 90%;
+    border: 2px solid #b6b6b6; 
+    border-radius: 10px;
+    padding: 5px;
+    font-size: 15px;
+}
+
+input[type=text]:focus, input[type=password]:focus {
+    outline: none;
+}
+
+input.register-btn{
+    align-self: flex-end; 
+    width: fit-content;
+    margin-top: 2rem;
+    border: 0px;
+    border-radius: 20px;
+    padding: 7px 18px;
+    font-size: 20px;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #ffffa1;
+    background-color: #FF6600;
+}
+
+input.register-btn:hover{
+    box-shadow: 0px 0px 8px #FF6600;
+}
