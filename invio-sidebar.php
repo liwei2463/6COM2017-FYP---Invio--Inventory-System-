@@ -76,8 +76,8 @@
                 transform: translateX(0);
                 transform-origin: left;
                 transition:
-                    width 0.5s ease,
-                    transform 0.5s ease;
+                    width 0.3s ease,
+                    transform 0.3s ease;
             }
             div.menu-list a{
                 width: 99%;
