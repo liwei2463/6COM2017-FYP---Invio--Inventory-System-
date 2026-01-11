@@ -1,0 +1,20 @@
+// Test HTML scrolling
+<br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br><br><br><br>
+
+// Javacript/jQuery debug, show on [Console] tab in developer tool
+console.log("");
+
+// HTML-PHP debug, show on [Console] tab in developer tool
+<?php //print("<script>console.log('');</script>"); ?>
+
+// AJAX-PHP debug, "C://xampp/php/logs/php_error_log"
+Method 1: error_log("");
+Method 2: Check [Network] tab, 
+            Find the backend PHP file, 
+            Check tabs: [Preview], [Request Payload] (what was sent), 
+                        [Response] (what PHP returned), [Status Code], [Headers]

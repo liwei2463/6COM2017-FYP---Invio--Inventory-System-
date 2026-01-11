@@ -7,23 +7,23 @@
     <body>
         <?php include "./invio-header.php"; ?>
         <?php include "./invio-sidebar.php"; ?>
-        <!-- <br><br><br><br><br><br><br><br><br><br><br><br>
-        <br><br><br><br><br><br><br><br><br><br><br><br>
-        <br><br><br><br><br><br><br><br><br><br><br><br>
-        <br><br><br><br><br><br><br><br><br><br><br><br>
-        <br><br><br><br><br><br><br><br><br><br><br><br>
-        <br><br><br><br><br><br><br><br><br><br><br><br> -->
-        <div class="border-box">
+        <div class="regist-container">
             <div class="header-title">
                 <p class="s-title">Register Account</p>
                 <p class="go-login">Already have account? <a href="invio-login.php">Login</a></p>
             </div>
             <form action="" class="fill-in-form">
                 <div class="form-flexbox">
-                    <label for="fname">First name : </label>
-                    <input type="text" id="fname" value="John"/>
-                    <label for="lname">Last name : </label>
-                    <input type="text" id="lname" value="Doe"/>
+                    <input type="text" name="name" required placeholder="Enter your name">
+                    <input type="email" name="email" required placeholder="Enter your email">
+                    <input type="password" name="password" required placeholder="Enter your password">
+                    <input type="password" name="cpassword" required placeholder="Confirm your password">
+                    <select name="partCourse" style="padding: 1px;">
+                        <option value="DIS">DIS</option>
+                        <option value="DFT">DFT</option>
+                        <option value="DCS">DCS</option>
+                    </select>
+                    <input type="submit" name="submit" value="Register now" class="form-btn">
                     <br/>
                     <div>
                         <input type="checkbox" id="agree"/>

@@ -1,0 +1,251 @@
+div.search-bar{
+    position: relative;
+    float: left;
+    width: fit-content; height: fit-content;
+}
+input.search-input{
+    width: auto; max-width: 400px;
+    border: none;
+    border-bottom: 2px solid #929292;
+    padding: 5px; padding-right: 20px;
+    font-size: 17px; color: #F5F5F5;
+    background-color: transparent;
+    outline: none;
+}
+span.search-underline{
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background-color: #FF6600;
+    transform: scaleX(0);
+    transition: transform 0.3s;
+}
+.search-input:focus + .search-underline{
+    transform: scaleX(1);
+}
+span.clear-input{
+    display: none;
+    position: absolute;
+    bottom: 1px; right: 25px;
+    vertical-align: middle;
+    font-size: 26px;
+    color: #929292;
+}
+span.search-icon{
+    vertical-align: middle;
+    font-size: 27px;
+    color: #929292;
+    transform: rotate(-23deg);
+    transform-origin: right bottom;
+    transition: transform 0.4s ease,
+                color 0.4s ease;
+}
+.search-input:focus-within ~ span.search-icon{
+    color: #FF6600;
+    transform: rotate(0deg);
+}
+/*.search-tips {
+    position: absolute;
+    top: -15px; left: 100%;
+    visibility: hidden; opacity: 0;
+    width: fit-content; white-space: nowrap;
+    border-radius: 6px;
+    padding: 2px 5px;
+    text-align: center;
+    font-size: 13px;
+    color: black; background-color: #F5F5F5;
+    z-index: 1;
+    transform: translateX(-20%);
+    transition: transform 0.3s ease, opacity 0.3s ease, visibility 0s;
+}
+.search-bar:hover .search-tips {
+    visibility: visible; opacity: 1;
+    transform: translateX(0);
+    transition: transform 0.4s ease 1s, opacity 0.3s ease 1s, visibility 0s 1s;
+}*/
+button.add-record{
+    float: right;
+    border: none;
+    border-radius: 12px;
+    padding: 2px 5px;
+    background-color: #51B054;
+}
+div.multi-selc-controls{
+    float: right; 
+    display: flex;
+    justify-content: space-between;
+    width: 21%;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 5px;
+}
+label.multi-selc-btn{
+    position: relative;
+    display: inline-block;
+    width: 150px; height: 28px;
+    color: black;
+    font-size: 14px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    cursor: pointer;
+    perspective: 100px;
+}
+.multi-selc-btn .face_on,
+.multi-selc-btn .face_off{
+    position: absolute;
+    border-radius: 12px;
+    inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    transition: all 0.4s ease;
+}
+.multi-selc-btn .face_on{ /*ON face*/
+    background: #3fe7d9;
+}
+#multi-select:checked + .multi-selc-btn .face_on{
+    transform: rotateY(-180deg);
+}
+.multi-selc-btn .face_off{ /*OFF face(hidden initally)*/
+    background: #FF991C;
+    transform: rotateY(180deg);
+}
+#multi-select:checked + .multi-selc-btn .face_off{
+    transform: rotateY(0);
+}
+button.delete-record{
+    border: none;
+    border-radius: 12px;
+    padding: 2px 5px;
+    background-color: #FF2C2C;
+}
+div.table-wrapper{
+    min-height: 61px;
+    height: 323px;
+    overflow-y: scroll;
+    resize: vertical;
+    margin-top: 50px;
+    clear: both;
+}
+.table-wrapper::-webkit-resizer{
+    display: none;
+}
+.table-wrapper::-webkit-scrollbar {
+    width: 8px;
+}
+.table-wrapper::-webkit-scrollbar-thumb {
+    border-radius: 4px;
+    background-color: transparent;
+    transition: background-color 0.3s ease;
+}
+.table-wrapper:hover::-webkit-scrollbar-thumb,
+.table-wrapper:has(.stock-record:hover)::-webkit-scrollbar-thumb {
+    background-color: #666666;
+}
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+    background-color: #808080;
+}
+.table-wrapper::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+.table-wrapper::-webkit-scrollbar-corner {
+    background-color: transparent;
+}
+table.stock-record{
+    clear: both;
+    width: 100%;
+    border-collapse: collapse;
+}
+.stock-record td:nth-child(1){
+    text-align: right;
+}
+.stock-record th:nth-child(1),
+.stock-record td:nth-child(1),
+.stock-record th:nth-child(2),
+.stock-record td:nth-child(2),
+.stock-record th:nth-child(4),
+.stock-record td:nth-child(4),
+.stock-record th:nth-child(5),
+.stock-record td:nth-child(5),
+.stock-record th:nth-child(6),
+.stock-record td:nth-child(6){
+    text-align: center;
+}
+.stock-record, .stock-record thead, .stock-record tr{
+    border: 2px solid #bab8b8;
+}
+.stock-record thead{
+    position: sticky;
+    top: 0;
+    background-color: #272829;
+}
+.stock-record tr:nth-child(odd) {background-color: #2C2E30;}
+.stock-record tr:nth-child(even) {background-color: #1D1F21;}
+.stock-record tbody > tr:hover {background-color: #444648;}
+.stock-record th, .stock-record td{
+    color: #ff983f;
+    padding: 3px;
+}
+.select-box{
+    display: none;
+    margin: 0;
+}
+div.insert-overlay{
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: #474e5d80;
+    backdrop-filter: blur(1px);
+    z-index: 5;
+}
+span.close-btn{
+    color: #181818;
+    font-size: 35px;
+    font-weight: bold;
+}
+span.close-btn:hover{
+    color: #f44336;
+}
+form.insert-stock{
+    position: relative; top: 15%;
+    width: 40%;
+    margin: auto; 
+    padding: 20px;
+    background-color: #e0e0e0;
+    animation: animatezoom 0.4s
+} 
+@keyframes animatezoom {
+    from {-webkit-transform: scale(0); transform: scale(0);} 
+    to {-webkit-transform: scale(0); transform: scale(1);}
+}
+.insert-stock input, textarea{
+    outline: none;
+}
+table.insert-stock-grid{
+    width: 90%; height: auto;
+    border-collapse: separate;
+    border-spacing: 25px 20px;
+    margin: auto;
+}
+.insert-stock-grid td{
+    vertical-align: top;
+}
+.insert-stock-grid label{
+    color: #181818;
+}
+#inv_name{
+    width: 100%; height: auto;
+    max-height: 100px;
+    resize: none;
+    scrollbar-width: none;
+}
+.insert-rec-btn{
+    float: right;
+    border-radius: 12px;
+    padding: 6px;
+    font-size: 15px;
+}
+.error-msg{
+    display: none;
+    color: #f44336;
+}

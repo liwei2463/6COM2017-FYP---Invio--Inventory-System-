@@ -1,21 +1,23 @@
 <html>
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="./css/invio-main.css" rel="stylesheet"/>
-        <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
         <style>
-            span.greybg{
+            span.sidebar-overlay{
                 display: contents;
                 position: fixed;
                 width: 100%; height: 100%;
-                background-color: #474e5d;
-                opacity: 80%;
+                background-color: #474e5d80;
+                backdrop-filter: blur(2px);
                 z-index: 1;
             }
             div.sidebar-container{
                 position: fixed;
                 width: fit-content; height: 100%;
+                z-index: 2;
             }
             label.menu-btn {
                 position: relative;
@@ -76,8 +78,8 @@
                 transform: translateX(0);
                 transform-origin: left;
                 transition:
-                    width 0.3s ease,
-                    transform 0.3s ease;
+                    width 0.4s ease,
+                    transform 0.4s ease;
             }
             div.menu-list a{
                 width: 99%;
@@ -88,7 +90,7 @@
                 text-decoration: none;
             }
             div.menu-list a:focus{
-                border-bottom: 4px solid #ffffa1;
+                border-bottom: 3px solid #ffffa1;
             }
             div.menu-list a:hover{
                 background-color: #616161;
@@ -99,6 +101,7 @@
             }
             div.menu-list span{
                 vertical-align: middle;
+                color: #e0e0e0;
             }
             fieldset.system-info{
                 margin-top: auto;
@@ -133,68 +136,64 @@
             }*/
         </style>
         <script>
-            document.addEventListener("DOMContentLoaded", () => {
-                window.addEventListener("load", updateSidemenuPos);
-                window.addEventListener("scroll", updateSidemenuPos);
-                window.addEventListener("resize", updateSidemenuPos);
-                function updateSidemenuPos() {
-                    const header = document.querySelector(".header-container");
-                    const header_bottom = header?.getBoundingClientRect().bottom ?? 0;
-                    document.querySelector(".sidebar-container").style.top = header_bottom + "px";
-                    document.querySelector(".greybg").style.top = header_bottom + "px";
+            $(document).ready(function(){
+                $(window).on("load scroll resize", function(){
+                    // Sidebar top position change dynamically
+                    let header_bottom = $("header")[0].getBoundingClientRect().bottom;
+                    $(".sidebar-container").css("top", header_bottom + "px");
+                    $(".sidebar-overlay").css("top", header_bottom + "px");
 
-                    const header_percent = (header_bottom / window.innerHeight) * 100;
-                    document.querySelector(".sidebar-container").style.height = (100 - header_percent) + "%";
-                    
-                }
-                document.querySelector("#toggle").addEventListener("change", greyBgBehave);
-                function greyBgBehave(){
-                    if(this.checked){
-                        document.querySelector(".greybg").style.display="block";
-                    }else{
-                        document.querySelector(".greybg").style.display="contents";
-                    }
-                }
-                document.querySelector(".greybg").addEventListener("click", (event) => {
+                    // Sidebar height dynamically change (based on header visibility)
+                    let header_percent = (header_bottom / window.innerHeight) * 100;
+                    $(".sidebar-container").css("height", 100 - header_percent + "%");
+                });
+                $("#toggle").on("change", overlayBehave);  // Toggle sidebar
+                $(".sidebar-overlay").click(function(event){  // Toggle sidebar (by overlay)
                     if (event.target === event.currentTarget){
-                        document.querySelector("#toggle").checked = false;
-                        greyBgBehave();
+                        $("#toggle").prop("checked", false);
+                        overlayBehave();
                     }
                 });
+                function overlayBehave(){  // Toggle sidebar display
+                    if(this.checked){
+                        $(".sidebar-overlay").css("display", "block");
+                    }else{
+                        $(".sidebar-overlay").css("display", "contents");
+                    }
+                }
             });
         </script>
     </head>
-    <body>
-        <?php //include "./invio-sidebar.php"; ?>
-        <span class="greybg">
-            <div class="sidebar-container">
-                <input type="checkbox" id="toggle" hidden/>
-                <label class="menu-btn" for="toggle">
-                    <span class="menu-top"></span>
-                    <span class="menu-middle"></span>
-                    <span class="menu-bottom"></span>
-                </label>
-                <div class="sidebar-menu">
-                    <div class="menu-list" style="display: flex; flex-direction: column;">
-                        <a href="#"><span class="material-symbols-outlined"> inventory</span> Stock Managment</a>
-                        <a href="#"><span class="material-symbols-outlined">bar_chart_4_bars</span> Report Generator</a>
-                    </div>
-                    <fieldset class="system-info">
-                        <legend>System Status</legend>
-                        <p>IT Support<br/>
-                        📞 <a href="tel:+60123456789">+6012-3456789</a><br/>
-                        📧 <a href="mailto:it.support@company.com">it.support@company.com</a><br/>
-                        </p>
-                        <div class="system-status">
-                            <p>logged in as: admin</p>
-                            <p style="margin-top: 3px;">
-                                <i class="material-icons" style="font-size: 18px; color: #3dc13c; vertical-align: middle;">sync</i>
-                                last sync: 10:42 | version: v1.2.3
-                            </p>
-                        </div>
-                    </fieldset>
-                </div>
+    <?php //include "./invio-sidebar.php"; ?>
+    <span class="sidebar-overlay"></span>
+    <div class="sidebar-container">
+        <input type="checkbox" id="toggle" hidden/>
+        <label class="menu-btn" for="toggle">
+            <span class="menu-top"></span>
+            <span class="menu-middle"></span>
+            <span class="menu-bottom"></span>
+        </label>
+        <div class="sidebar-menu">
+            <div class="menu-list" style="display: flex; flex-direction: column; align-items: center;">
+                <a href=""><span class="material-symbols-outlined">inventory</span> Stock Managment</a>
+                <a href=""><span class="material-symbols-outlined">payments</span> Purchase & Procurement</a>
+                <a href=""><span class="material-symbols-outlined">bar_chart_4_bars</span> AI Forecasting</a>
+                <a href=""><span class="material-symbols-outlined">bar_chart_4_bars</span> Report & Analytics</a>
             </div>
-        </span>
-    </body>
+            <fieldset class="system-info">
+                <legend>System Status</legend>
+                <p>IT Support<br/><!-- Add Tooltips-->
+                📞 <a href="tel:+60123456789">+6012-3456789</a><br/>
+                📧 <a href="mailto:it.support@company.com">it.support@company.com</a><br/>
+                </p>
+                <div class="system-status">
+                    <p>logged in as: admin</p>
+                    <p style="margin-top: 3px;">
+                        <span class="material-symbols-outlined" style="font-size: 18px; color: #3dc13c; vertical-align: middle;">sync</span>
+                        last sync: 10:42 | version: v1.2.3
+                    </p>
+                </div>
+            </fieldset>
+        </div>
+    </div>
 </html>

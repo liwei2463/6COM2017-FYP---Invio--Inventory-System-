@@ -1,17 +1,21 @@
 <html>
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="./css/invio-main.css" rel="stylesheet"/>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
         <style>
-            div.header-container{
+            header{
                 display: flex;
                 flex-direction: row;
                 justify-content: space-between;
+                align-items: center;
                 position: fixed;
-                top: 0; left: 0;
                 width: 100%;
                 background-color: #2c2e30;
                 transition: top 0.3s;
+                z-index: 999;
             }
             div.invio-logo{
                 display: flex;
@@ -36,20 +40,26 @@
             }
             img.profile-img{
                 height: 100%;
-                max-height: 45px;
+                max-height: 50px;
                 width: auto;
                 margin: 5px 15px;
+            }
+            .profile-img + .material-symbols-outlined{
+                position: absolute;
+                bottom: 0; right: 5px;
+                vertical-align: middle;
+                color: #9AF764;
             }
             div.drpdwn-content{
                 position: absolute;
                 right: 0;
+                margin-top: 2px;
                 width: 150px;
                 background-color: #353839;
+                opacity: 0;
                 /* Roll Down animation */
                 transform: scaleY(0);
                 transform-origin: top;
-                opacity: 0;
-                overflow: hidden;
             }
             div.profile-button:hover .drpdwn-content{
                 display: flex;
@@ -71,36 +81,34 @@
             }
         </style>
         <script>
-            document.addEventListener("DOMContentLoaded", () => {
-                let prevScroll = window.pageYOffset || window.scrollY;
-                window.onscroll = function() {
-                    const header = document.querySelector(".header-container"); 
-                    let currentScroll = window.pageYOffset || window.scrollY;
-                    if (prevScroll > currentScroll) {
-                        header.style.top = "0";
-                    } else {
-                        header.style.top = "-60px";
+            $(document).ready(function(){
+                let prevScroll = window.scrollY;
+                $(window).on("scroll", function(){  // Header visibility change dynamically
+                    let currentScroll = window.scrollY;
+                    if (prevScroll > currentScroll) { // Scrolling Up
+                        $("header").css("top", "0");
+                    } else { // Scrolling Down
+                        $("header").css("top", "-70px");
                     }
                     prevScroll = currentScroll;
-                }
+                });
             });
         </script>
     </head>
-    <body>
+    <header>
         <?php //include "./invio-header.php"; ?>
-        <div class="header-container">
-            <div class="invio-logo">
-                <img src="./image/invio-logo.png" onclick="window.location.href='invio-home.php';" alt="logo"/>
-                <p>Invio</p>
-            </div>
-            <div class="profile-button">
-                <img src="./image/profile.png" onclick="window.location.href='invio-profile.php';" class="profile-img"/>
-                <div class="drpdwn-content">
-                    <a href="invio-account.php">Account</a>
-                    <a href="invio-account.php">Switch Account</a>
-                    <a href="invio-login.php">Log Out</a>
-                </div>
+        <div class="invio-logo">
+            <img src="./image/invio-logo.png" onclick="window.location.href='invio-stock_record.php';" alt="logo"/>
+            <p>Invio</p>
+        </div>
+        <div class="profile-button">
+            <img src="./image/profile.png" onclick="window.location.href='invio-account.php';" class="profile-img"/>
+            <span class="material-symbols-outlined">badge</span>
+            <div class="drpdwn-content">
+                <a href="invio-account.php">Account</a> <!--profile and account view-->
+                <a href="invio-account.php">Switch Account</a>
+                <a href="invio-login.php">Log Out</a>
             </div>
         </div>
-    </body>
+    </header>
 </html>

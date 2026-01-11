@@ -1,4 +1,5 @@
 :root {
+    --close-warning: #f44336;
     --primary-100:#FF6600;
     --primary-200:#ff983f;
     --primary-300:#ffffa1;
@@ -15,7 +16,8 @@
 }
 
 *, *::before, *::after {
-  box-sizing: border-box;
+    user-select: none;
+    box-sizing: border-box;
 }
 
 body, p {
