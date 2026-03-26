@@ -8,8 +8,11 @@
     --text-100:#FFFFFF;
     --text-200:#e0e0e0;
     --bg-100:#1D1F21;
+    --black-1: #1c1b1a;
+    --black-2: #2A2827;
     --bg-200:#2c2e30;
     --bg-300:#444648;
+    --dark-grey-1: #3a3836;
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: #e0e0e0;
     background-color: #1D1F21;
@@ -29,3 +32,17 @@ a {
     color: #ff983f;
     font-weight: bold;
 }
+
+p{
+    width: fit-content;
+}
+
+input, button {
+    outline: none;
+}
+
+/*
+*{
+    border: 1px solid red;
+}
+*/

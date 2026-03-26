@@ -6,6 +6,11 @@
 <br><br><br><br><br><br><br><br><br><br><br><br>
 <br><br><br><br><br><br><br><br><br><br><br><br>
 
+// CSS to see elements
+* {
+    border: 1px solid red;
+}
+
 // Javacript/jQuery debug, show on [Console] tab in developer tool
 console.log("");
 
@@ -14,7 +19,13 @@ console.log("");
 
 // AJAX-PHP debug, "C://xampp/php/logs/php_error_log"
 Method 1: error_log("");
-Method 2: Check [Network] tab, 
+Method 2: print_r(); Check on DevTool, [Network] tab, [Response]
+Method 3: Check [Network] tab, 
             Find the backend PHP file, 
             Check tabs: [Preview], [Request Payload] (what was sent), 
                         [Response] (what PHP returned), [Status Code], [Headers]
+
+// Database debug, create Test Zone
+// *Remember comment-out unlink()
+$con->begin_transaction(); // Start the "Test Zone"
+$con->rollback();  // Cancel database operation

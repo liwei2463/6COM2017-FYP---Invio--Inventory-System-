@@ -54,7 +54,7 @@
                 position: absolute;
                 right: 0;
                 margin-top: 2px;
-                width: 150px;
+                width: fit-content;
                 background-color: #353839;
                 opacity: 0;
                 /* Roll Down animation */
@@ -105,9 +105,9 @@
             <img src="./image/profile.png" onclick="window.location.href='invio-account.php';" class="profile-img"/>
             <span class="material-symbols-outlined">badge</span>
             <div class="drpdwn-content">
-                <a href="invio-account.php">Account</a> <!--profile and account view-->
-                <a href="invio-account.php">Switch Account</a>
-                <a href="invio-login.php">Log Out</a>
+                <a href="invio-account.php"><span class="material-symbols-outlined" style="vertical-align:middle;">account_box</span>Account</a> <!--profile and account view-->
+                <a href="invio-account.php"><span class="material-symbols-outlined" style="vertical-align:middle;">switch_access_2</span>Switch Account</a>
+                <a href="invio-login.php"><span class="material-symbols-outlined" style="vertical-align:middle;">logout</span>Log Out</a>
             </div>
         </div>
     </header>

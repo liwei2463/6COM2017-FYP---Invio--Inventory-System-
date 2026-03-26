@@ -4,6 +4,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link href="./css/invio-main.css" rel="stylesheet"/>
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
         <style>
             span.sidebar-overlay{
@@ -61,12 +63,14 @@
                 transform-origin: left;
                 transition: transform 0.5s linear;
             }
-            #toggle:not(:checked) ~ div.sidebar-menu{
-                width: 0px;
-                transform: translateX(-100%);
+            div.sidebar-container:has(#toggle:not(:checked)){
+                transform: translateX(-81%);
             }
-            #toggle:not(:checked) ~ div.sidebar-menu *{
-                visibility: hidden;
+            div.sidebar-container{
+                transform: translateX(0);
+                transform-origin: left;
+                transition:
+                    transform 0.4s ease;
             }
             div.sidebar-menu{
                 display: flex;
@@ -75,11 +79,6 @@
                 width: 250px; height: 100%;
                 padding-top: 10px;
                 background-color: #333333;
-                transform: translateX(0);
-                transform-origin: left;
-                transition:
-                    width 0.4s ease,
-                    transform 0.4s ease;
             }
             div.menu-list a{
                 width: 99%;
@@ -175,10 +174,10 @@
         </label>
         <div class="sidebar-menu">
             <div class="menu-list" style="display: flex; flex-direction: column; align-items: center;">
-                <a href=""><span class="material-symbols-outlined">inventory</span> Stock Managment</a>
-                <a href=""><span class="material-symbols-outlined">payments</span> Purchase & Procurement</a>
-                <a href=""><span class="material-symbols-outlined">bar_chart_4_bars</span> AI Forecasting</a>
-                <a href=""><span class="material-symbols-outlined">bar_chart_4_bars</span> Report & Analytics</a>
+                <a href="invio-stock_record.php"><span class="material-symbols-outlined">inventory</span> Stock Managment</a>
+                <a href="#"><span class="material-symbols-outlined">payments</span> Purchase & Procurement</a>
+                <a href="invio-ai_forecast.php"><i class="bi bi-stars" style="font-size: 25px;"></i>AI Forecasting</a>
+                <a href="#"><span class="material-symbols-outlined">bar_chart_4_bars</span> Report & Analytics</a>
             </div>
             <fieldset class="system-info">
                 <legend>System Status</legend>

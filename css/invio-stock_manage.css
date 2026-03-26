@@ -1,3 +1,13 @@
+div.stock-record{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative; top: 15%; 
+    width: 80%;
+    margin: auto;
+    border: none;
+}
+/* Search Bar */
 div.search-bar{
     position: relative;
     float: left;
@@ -70,11 +80,13 @@ button.add-record{
     padding: 2px 5px;
     background-color: #51B054;
 }
+/* Multiple Select Funtions */
 div.multi-selc-controls{
-    float: right; 
     display: flex;
     justify-content: space-between;
-    width: 21%;
+    align-self: flex-end;
+    gap: 10px;
+    width: fit-content;
     border: 1px solid #e0e0e0;
     border-radius: 12px;
     padding: 5px;
@@ -82,19 +94,19 @@ div.multi-selc-controls{
 label.multi-selc-btn{
     position: relative;
     display: inline-block;
-    width: 150px; height: 28px;
+    width: 180px; height: 28px;
     color: black;
     font-size: 14px;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     cursor: pointer;
     perspective: 100px;
 }
-.multi-selc-btn .face_on,
-.multi-selc-btn .face_off{
+.multi-selc-btn > .face_on,
+.multi-selc-btn > .face_off{
+    display: flex; align-items: center; justify-content: center;
     position: absolute;
     border-radius: 12px;
     inset: 0;
-    display: flex; align-items: center; justify-content: center;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
     transition: all 0.4s ease;
@@ -112,19 +124,18 @@ label.multi-selc-btn{
 #multi-select:checked + .multi-selc-btn .face_off{
     transform: rotateY(0);
 }
-button.delete-record{
+button#multi-delete{
     border: none;
     border-radius: 12px;
-    padding: 2px 5px;
+    padding: 1px 10px;
     background-color: #FF2C2C;
 }
+/* Stock Record Table */
 div.table-wrapper{
     min-height: 61px;
-    height: 323px;
+    height: 365px;
     overflow-y: scroll;
     resize: vertical;
-    margin-top: 50px;
-    clear: both;
 }
 .table-wrapper::-webkit-resizer{
     display: none;
@@ -155,8 +166,9 @@ table.stock-record{
     width: 100%;
     border-collapse: collapse;
 }
-.stock-record td:nth-child(1){
-    text-align: right;
+.select-box{
+    display: none;
+    margin: 0;
 }
 .stock-record th:nth-child(1),
 .stock-record td:nth-child(1),
@@ -185,11 +197,27 @@ table.stock-record{
     color: #ff983f;
     padding: 3px;
 }
-.select-box{
-    display: none;
-    margin: 0;
+button.action-btn{
+    border: none;
+    border-radius: 7px;
+    padding: 3px 7px;
 }
-div.insert-overlay{
+button.action-btn:hover{
+    filter: brightness(0.8);
+}
+.action-btn > .edit-icon,
+.action-btn > .delete-icon{
+    vertical-align: middle;
+    font-size: 20px;
+}
+button.edit-record{
+    background-color: #68ADE5;
+}
+button.delete-record{
+    background-color: #FF2C2C;
+}
+/* Insert Stock Record Form */
+div.stock_record-overlay{
     display: none;
     position: fixed;
     top: 0; left: 0;
@@ -206,9 +234,9 @@ span.close-btn{
 span.close-btn:hover{
     color: #f44336;
 }
-form.insert-stock{
+form#inventory-form{
     position: relative; top: 15%;
-    width: 40%;
+    width: 37%;
     margin: auto; 
     padding: 20px;
     background-color: #e0e0e0;
@@ -218,20 +246,21 @@ form.insert-stock{
     from {-webkit-transform: scale(0); transform: scale(0);} 
     to {-webkit-transform: scale(0); transform: scale(1);}
 }
-.insert-stock input, textarea{
+#inventory-form input, textarea{
     outline: none;
 }
-table.insert-stock-grid{
-    width: 90%; height: auto;
-    border-collapse: separate;
-    border-spacing: 25px 20px;
-    margin: auto;
-}
-.insert-stock-grid td{
-    vertical-align: top;
-}
-.insert-stock-grid label{
+.stock_record-overlay label{
     color: #181818;
+}
+textarea#inv_name, input#exp_date, 
+input#inv_amt, input#inv_unit{
+    border: none;
+    border-bottom: 2px solid #1c1b1a;
+    border-radius: 8px;
+    padding: 2px 5px;
+    font-size: 14px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #929292;
 }
 #inv_name{
     width: 100%; height: auto;
@@ -239,13 +268,118 @@ table.insert-stock-grid{
     resize: none;
     scrollbar-width: none;
 }
-.insert-rec-btn{
-    float: right;
-    border-radius: 12px;
-    padding: 6px;
-    font-size: 15px;
+label.upload-img{
+    display: inline-grid;
+    place-items: center;
+    width: 120px; height: 140px;
+    font-size: smaller;
+    background-color: #1D1F211A;
+}
+div.inv_img-order{
+    display: inline-flex; flex-direction: column;
+    align-items: center; vertical-align: top;
+    width: fit-content; height: fit-content;
+}
+div.inv_img-order input[type="radio"]:disabled + label { /* Disabled Preview */
+    border: 1px solid #929292;
+    background-color: #929292;
+    cursor: not-allowed;
+}
+div.inv_img-order label{
+    display: block;
+    width: fit-content; height: fit-content;
+    margin: 1.5px 0px;
+	border: 2px outset #ff983f;
+    border-radius: 6px;
+    padding: 2px 6.5px;
+    font-size: 11px;
+    color: black;
+    background-color: #ff983f;
+}
+div.inv_img-order input[type="radio"]:checked + label { /* Clicked Preview */
+	border: 2px inset #ff983f;
+    background-color: #ff983f;
+}
+span.material-symbols-outlined.remove-img{
+    display: none;
+    vertical-align: middle;
+    border: 2px outset #ff983f;
+    border-radius: 6px;
+    padding: 3px 3px;
+    font-size: 13px;
+    color: black;
+    background-color: #ff983f;
+}
+span.material-symbols-outlined.remove-img:active{
+    border: 2px inset #ff983f;
 }
 .error-msg{
-    display: none;
     color: #f44336;
+}
+.insert-edit-btn, [name="clear-btn"]{
+    border-radius: 12px;
+    padding: 4px;
+    font-size: 15px;
+}
+div.inv-info{
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    width: fit-content; height: fit-content;
+    border: 1px solid white;
+    border-radius: 12px;
+    padding: 5px;
+    color: black; background-color: white;
+}
+/* Delete Confirmation Pop-up*/
+div.delete-overlay{
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    backdrop-filter: blur(1px);
+    z-index: 5;
+}
+div.delete-confirm{
+    position: relative; top: 30%;
+    width: 25%;
+    margin: auto;
+    padding: 15px;
+    border-radius: 12px;
+    background-color: #f3efea;
+}
+button.cancel-delete{
+    width: 45%;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 14px;
+}
+button.cancel-dlt{
+    background-color: #c1c1c1;
+}
+button.cancel-dlt:hover{
+    outline: 2px solid grey;
+    color: #737373;
+    background-color: #f0f0f0;
+}
+button.confirm-dlt{
+    background-color: #f44336;
+}
+button.confirm-dlt:hover{
+    outline: 2px solid#f44336;
+    color: #f44336;
+    background-color: transparent;
+}
+div.deleted-msg{
+    display: none;
+    position: fixed; top: -100px;
+    left: 0; right: 0;
+    width: fit-content;
+    margin: auto;
+    border: none; border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    color: #51B054;
+    background-color: #f0f0f0;
 }
