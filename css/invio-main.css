@@ -1,4 +1,5 @@
 :root {
+    /* https://www.bairesdev.com/tools/ai-colors  [hacker news] */
     --close-warning: #f44336;
     --primary-100:#FF6600;
     --primary-200:#ff983f;
@@ -14,13 +15,18 @@
     --bg-300:#444648;
     --dark-grey-1: #3a3836;
     font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #e0e0e0;
+    color: #FFFAFA;
     background-color: #1D1F21;
 }
 
 *, *::before, *::after {
     user-select: none;
     box-sizing: border-box;
+}
+
+h1{
+    margin: 0px;
+    color: #ffffa1;
 }
 
 body, p {
@@ -41,8 +47,8 @@ input, button {
     outline: none;
 }
 
-/*
-*{
+/* For UI debug
+* {
     border: 1px solid red;
 }
 */

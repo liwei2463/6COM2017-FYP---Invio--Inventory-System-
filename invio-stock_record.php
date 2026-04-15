@@ -1,5 +1,6 @@
 <html>
 	<head>
+		<link rel="icon" href="./image/invio-logo.png"/>
 		<title>Record Stock</title>
 		<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
 		<link href="./css/invio-main.css" rel="stylesheet"/>
@@ -21,7 +22,7 @@
 					<!-- <span class="search-tips" role="tooltip">[Enter] to search</span> -->
 				</div>
 				<button class="add-record" onclick="$('.stock_record-overlay').show();">
-					<span class="material-symbols-outlined" style="vertical-align: middle;">docs_add_on</span>&nbsp;Add new record&nbsp;
+					<span class="material-symbols-outlined" style="vertical-align: middle;">box_add</span>&nbsp;Add new record&nbsp;
 				</button>
 			</div>
 			<div style="display: flex; justify-content: space-between;">
@@ -122,7 +123,16 @@
 							</div>
 							<div>
 								<label for="inv_unit">Unit</label>
-								<input type="text" id="inv_unit" size="5" name="inv_unit" style="float: right;"/><br/>
+								<select name="inv_unit" id="inv_unit" style="float: right;">
+									<option value=""></option>
+									<option value="piece">pcs</option>
+									<option value="box">box</option>
+									<option value="carton">carton</option>
+									<option value="gram">g</option>
+									<option value="kilogram">kg</option>
+									<option value="milliliter">ml</option>
+									<option value="liter">L</option>
+								</select><br/>
 								<p class="inv_unit-err error-msg"></p>
 							</div>
 						</div>

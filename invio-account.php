@@ -1,5 +1,6 @@
 <html>
     <head>
+        <link rel="icon" href="./image/invio-logo.png"/>
         <title>User Account</title>
         <link href="./css/invio-main.css" rel="stylesheet"/>
         <link href="./css/invio-account.css" rel="stylesheet"/>

@@ -99,7 +99,7 @@ $(document).ready(function () {
     }
   });
   $(document).on("click", ".remove-img", function (e) {
-    let removeImgIndex = $(".inv_img-order input[type='radio']:checked").index() - 1;
+    let removeImgIndex = $("input[type='radio']").index($(".inv_img-order input:checked"));
     // Cannot directly delete from $("#inv_image")[0].files, so need this ↓
     let tempStoreImages = new DataTransfer();
     for (let i = 0; i < $("#inv_image")[0].files.length; i++) {
@@ -246,8 +246,7 @@ $(document).ready(function () {
   }
   // C, Retrieve, U, D
   $(window).on("load", displaySearchSort()); // Display Stock Record
-  $("#search-input").on("input", function (e) {
-    // Live Search Function
+  $("#search-input").on("input", function (e) {  // Live Search Function
     if ($(this).val().length > 0) {
       $(".clear-input").show();
     } else {

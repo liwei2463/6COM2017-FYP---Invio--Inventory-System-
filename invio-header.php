@@ -2,6 +2,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" href="./image/invio-logo.png"/>
         <link href="./css/invio-main.css" rel="stylesheet"/>
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
@@ -107,7 +108,7 @@
             <div class="drpdwn-content">
                 <a href="invio-account.php"><span class="material-symbols-outlined" style="vertical-align:middle;">account_box</span>Account</a> <!--profile and account view-->
                 <a href="invio-account.php"><span class="material-symbols-outlined" style="vertical-align:middle;">switch_access_2</span>Switch Account</a>
-                <a href="invio-login.php"><span class="material-symbols-outlined" style="vertical-align:middle;">logout</span>Log Out</a>
+                <a href="invio-regist.php"><span class="material-symbols-outlined" style="vertical-align:middle;">logout</span>Log Out</a>
             </div>
         </div>
     </header>

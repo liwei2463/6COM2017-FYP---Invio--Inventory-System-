@@ -1,0 +1,117 @@
+div.ai-demand_forecast{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative; top: 15%;
+  width: 85%;
+  margin: auto;
+  border: none;
+}
+/* Search Bar */
+div.forecast-input{
+  display: flex;
+  position: relative;
+  float: left;
+  width: fit-content; height: fit-content;
+  border-radius: 12px;
+  padding: 5px;
+  background-color: #3c3c3c;
+}
+input.search-forecast{
+  width: auto; max-width: 400px;
+  border: none;
+  padding: 3px;
+  font-size: 17px; color: #F5F5F5;
+  background-color: transparent;
+  outline: none;
+}
+i.clear-input{
+  display: none;
+  position: absolute; right: 8px;
+  vertical-align: middle;
+  font-size: 26px;
+  color: #929292;
+}
+i.search-icon{
+  order: -1;  /* Move search icon to in front */
+  align-self: flex-end;
+  font-size: 27px;
+  color: #929292;
+}
+.forecast-input:focus-within{
+  border: 1px solid #FF6600;
+  background-color: transparent;
+}
+.forecast-input:focus-within > i.search-icon{
+  color: #FF6600;
+}
+
+/*Demand Forecasting Chart*/
+div.chart-container{
+  width: 70%; height: 35%;
+  border: 1px solid #3C3E40;
+  border-radius: 15px;
+  background-color: #2C2E30;
+}
+canvas#forecast-chart{
+  padding: 20px;
+  background-color: transparent;
+}
+.dashboard-panel{
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+}
+
+.dashboard-panel > div{
+  width: 350px; height: 150px;
+  border: 1px solid #3C3E40;
+  border-left: 5px solid transparent;
+  border-radius: 15px;
+  padding: 10px;
+  background-color: #2C2E30;
+}
+
+.dashboard-panel > div:focus{
+  border-left: 5px solid #FF6600;
+}
+
+p.panel-name{
+  font-size: 20px;
+}
+
+div.accuracy-progress{
+  width: 100%; height: 10px;
+  background-color: white;
+  border-radius: 12px;
+}
+span.progress-bar{
+  display: block;
+  height: 100%;
+  width: 94.2%; /* progress percentage */
+  background-color: #FF6600;
+  border-radius: 12px;
+}
+
+div.reorder-tag{
+  width: fit-content; height: fit-content;
+  border: 1px solid #ff983f;
+  border-radius: 7px;
+  padding: 5px 7px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #ff983f;
+  background-color: #ff983f33;
+}
+
+div.stockout-level{
+  display: flex; flex-direction: row;
+  gap: 8px;
+  width: 100%; height: 10px;
+}
+
+span.segment{
+  flex: 1;
+  border-radius: 10px;
+  background-color: #ff983f;
+}
