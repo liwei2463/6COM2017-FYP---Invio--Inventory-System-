@@ -1,5 +1,5 @@
 <?php
-    require_once "../config.php";
+    require_once "../db_config/config.php";
     header('Content-Type: application/json; charset=utf-8');
     ini_set('html_errors', 0);
     ini_set('display_errors', 1);

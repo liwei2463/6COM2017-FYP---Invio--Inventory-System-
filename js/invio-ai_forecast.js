@@ -1,4 +1,5 @@
 $(document).ready(function () {
+  let forecastChart = null;
   $("#search-forecast").on("input", function (e) {  // Live Search Function
     if ($(this).val().length > 0) {
       $(".clear-input").show();
@@ -7,80 +8,93 @@ $(document).ready(function () {
     }
     $(this).css("width", "auto"); // Search bar width change dynamically
     $(this).css("width", this.scrollWidth + "px");
-    displaySearchSort();
+    displayPrediction();
   });
   $(".clear-input").on("click", function (e) {
-    $("#search-forecast").val("");
+    $("#search-forecast").val("").css("width", "auto");
     $(".clear-input").hide();
-    $("#search-forecast").css("width", "auto");
-    displaySearchSort();
+    $(".forecast-name").text("Inventory Name");
+    $(".forecast-id").text("ID: ");
+    $(".graph-container").removeClass("has-error");
+    forecastChart.destroy();
+    displayPrediction();
   });
-  function displaySearchSort() {
+  function displayPrediction() {
+    if ($("#search-forecast").val() == "") {
+      $(".clear-input").click();
+      return;
+    }
     $.ajax({
-      url: "./stock_manage/invio-retrieve_stock.php",
+      url: "http://127.0.0.1:5000/prediction/graph",
       type: "GET",
-      data: { searchInv: $("#search-forecast").val(),
+      data: {forecastInvId: $("#search-forecast").val().trim(),
       }, success: function (response) {
-        let tableContent = "";
-        if (!response.record.no_found) {
-          $.each(response.record, function (index, item) {
-            
+        if (response.record) {
+          $(".forecast-name").text(response.record.inv_name);
+          $(".forecast-id").text("ID: " + response.record.inv_id);
+          $(".graph-container").removeClass("has-error");
+          let forecastChart = new Chart("forecast-graph", {
+            type: "line", // line, bar, pie, etc.
+            data: {
+              labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+              datasets: [{ 
+                label: "Actual Sales",
+                data: response.record.monthly_qty,
+                borderColor: "#FF6600",
+                backgroundColor: "#FF6600",
+                fill: false
+              }, {
+                label: "Train Set",
+                data: [147823, 151204, 144987, 153671, 148392, 150045, 154123, 146789, 152467],
+                borderDash: [5, 5],  // "--"
+                borderColor: "red",
+                backgroundColor: "red",
+                fill: false
+              }, {
+                label: "Test Set",
+                data: [,,,,,,,, 152467, 149334, 153890, 145612],
+                borderDash: [5, 5],  // "--"
+                borderColor: "green",
+                backgroundColor: "green",
+                fill: false
+              }]
+            }, options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              plugins: {
+                legend: {
+                  display: true,
+                  position: "right", align: "start",
+                  labels: {
+                    pointStyle: "circle", // circle markers
+                    usePointStyle: true,  // required to apply pointStyle
+                    color: "#FFFFFF",
+                  }
+                }
+              }, scales: {
+                x: {
+                  ticks: { color: "#FFFFA1" },
+                  grid: { color: "transparent" }
+                },
+                y: {
+                  ticks: { color: "#FFFFA1" },
+                  grid: { color: "#3D3F3F" }
+                }
+              }
+            }
           });
-          $(".stock-data").html(tableContent);
-        } else {
-          $(".stock-data").html(
-            `<tr><td colspan='6' style='text-align: left;'>${response.record.no_found}</td></tr>`,
-          );
+        } else {  // Not found, Error
+          $(".forecast-name").text("Inventory Name");
+          $(".forecast-id").text("ID: ");
+          $(".graph-container").addClass("has-error");
+          $(".graph-error").text(response.not_found || response.error);
         }
-        $(".record-summary").html(response.summary);
-      },
-      error: function (xhr, status, error) {
-        $(".stock-data").html(
-          "<tr><td colspan='6' style='text-align: left;'>Server Error: " +
-          xhr.responseText +
-          "</td></tr>",
-        );
+      }, error: function (xhr, status, error) {
+        $(".forecast-name").text("Inventory Name");
+        $(".forecast-id").text("ID: ");
+        $(".graph-container").addClass("has-error");
+        $(".graph-error").text(xhr.responseText);
       },
     });
   }
-  new Chart($("#forecast-chart"), {
-    type: "line", // line, bar, pie, etc.
-    data: {
-      labels: ['Jan', 'Feb', 'Mar', 'Apr'],
-      datasets: [{
-        label: "Sales",
-        data: [10, 20, 15, 30],
-        borderWidth: 2,
-        borderColor: "#8e8e8e",
-        backgroundColor: "#8e8e8e",
-        segment: {   // For prediction segement line graph
-          // ctx.p1 refers to the second point in a line segment
-          borderColor: ctx => ctx.p1DataIndex > 3 ? "#FF6600" : undefined,
-          borderDash: ctx => ctx.p1DataIndex > 3 ? [6, 6] : undefined,
-        },
-        spanGaps: true
-      }]
-    }, options: {
-      responsive: true,
-      plugins: {
-        legend: {
-          position: "right", align: "start",
-          labels: {
-            color: "#FFFAFA",
-            boxWidth: 20, boxHeight: 20,  // Shape into square
-            padding: 20,
-          }
-        }
-      }, scales: {
-        x: {
-          ticks: { color: "#ffffa1" },
-          grid: { color: "transparent" }
-        },
-        y: {
-          ticks: { color: "#ffffa1" },
-          grid: { color: "#3d3f3f" }
-        }
-      }
-    }
-  });
 });

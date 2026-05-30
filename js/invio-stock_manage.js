@@ -58,17 +58,21 @@ $(document).ready(function () {
     let fileCount = $("#inv_image")[0]?.files?.length ?? 0;  // Prevent $("#inv_image")[0].files not exist, cause problem
     $(".inv_img-order input[type='radio']").each(function (index) {
       $(this).prop("disabled", index >= fileCount);
-      if (index < fileCount && index == fileCount - 1) {
+      if (index == fileCount - 1) {
         $(this).prop("checked", true);  // ✓ the last index (by default)
         $(".upload-img").html(`<img id="upload-output" width="100%" height="100%"/>`);
         $("#upload-output").attr("src", URL.createObjectURL($("#inv_image")[0].files[index]));
       }
     });
     if (fileCount <= 0) {
-      $(".upload-img").text("Upload Image");
+      $(".upload-img").html("<i class='material-symbols-outlined'>add_photo_alternate</i>Upload Image");
+      $(".upload-img").css("border", "3px dashed #737373");
       $(".inv_img-order input[type='radio']").prop("checked", false).prop("disabled", true);
       $(".remove-img").hide();
-    }else{ $(".remove-img").show(); }
+    } else {
+      $(".upload-img").css("border", "2px solid #737373");
+      $(".remove-img").show();
+    }
   }
   let fileListContainer = new DataTransfer(); // Create a persistent file container
   $(document).on("change", "#inv_image", function (e) {
@@ -78,15 +82,6 @@ $(document).ready(function () {
       fileListContainer.items.add(this.files[i]);
     }
     this.files = fileListContainer.files; // Sync images in file container with input's file
-    const img_file = this.files;
-    if (img_file.length >= 1) {
-      $(".upload-img").html(`<img id="upload-output" width="100%" height="100%"/>`);
-      $("#upload-output").attr("src", URL.createObjectURL(img_file[img_file.length - 1]));
-      $(".remove-img").show();
-    } else {
-      $(".upload-img").text("Upload Image");
-      $(".remove-img").hide();
-    }
     syncPreviewButtons();
   });
   $(document).on("change", ".inv_img-order input[type='radio']", function (e) {  // Show preview image
@@ -95,7 +90,7 @@ $(document).ready(function () {
       $(".upload-img").html(`<img id="upload-output" width="100%" height="100%"/>`);
       $("#upload-output").attr("src", URL.createObjectURL(file));
     } else {
-      $(".upload-img").text("Upload Image");
+      $(".upload-img").html("<i class='material-symbols-outlined'>add_photo_alternate</i>Upload Image");
     }
   });
   $(document).on("click", ".remove-img", function (e) {
@@ -168,8 +163,15 @@ $(document).ready(function () {
       });
     }
   }
-  $(document).on("click", "[name='clear-btn']", function (e) {
+  $(document).on("click", ".clear-btn", function (e) {
     $("#inventory-form")[0].reset();
+    (async () => {
+      try{
+        // Get random Inventory ID
+        const invID = await $.ajax({url: "./stock_manage/invio-randomInvID.php"});
+        $("#inv_id").val(invID);
+      }catch(e){ console.error(e); }
+    })();
     $(".error-msg").empty();
     fileListContainer = new DataTransfer();
     syncPreviewButtons();
@@ -181,11 +183,11 @@ $(document).ready(function () {
   // Create, R, U, D
   $(document).on("click", ".add-record", function (e) {
     // Initiallize add record form
+    $(".form-title").text("Add Inventory Record");
     (async () => {
       try{
         // Get random Inventory ID
         const invID = await $.ajax({url: "./stock_manage/invio-randomInvID.php"});
-        $(".inv_id").html(`<b>INV_ID: ${invID}</b>`);
         $("#inv_id").val(invID);
       }catch(e){ console.error(e); }
     })();
@@ -198,8 +200,9 @@ $(document).ready(function () {
     }
     syncPreviewButtons();
     $(".datetime-now").text(updateDateTime());
+    $(".database-notify").hide();
     $(".error-msg, .database-outcome").empty();
-    $("[name='clear-btn']").show();
+    $(".clear-btn").show();
     $(".insert-edit-btn").data("mode", "insert").val("Record Inventory");
     $(".stock_record-overlay").show();
   });
@@ -222,25 +225,37 @@ $(document).ready(function () {
       success: function (response) {
         if (response.status == "success") {
           $(".error-msg").empty();
-          $(".database-outcome").html(
-            "<b>" + $("#inv_name").val() + "</b> was successfully inserted.",
-          );
-          $(".database-outcome").css("color", "#1B873E");
-          setTimeout(function () {
-            // Delay 3s before close
-            $(".stock_record-overlay").hide();
-          }, 3000);
+          $(".database-outcome").html(`
+            <i class="material-symbols-outlined" style="color: var(--success-bright-green);">check_circle</i>
+            <p><b>Record added successfully</b><br/>
+            <b>${$("#inv_id").val()}</b> was inserted.</p>
+          `);
+          $(".database-notify").show();
+          $(".stock_record-overlay").delay(5000).fadeOut();  // Delay 5s before close
           displaySearchSort();
         } else if (response.status == "error") {
           validateShowError.call($insertBtn);
+          $(".database-outcome").html(`
+            <i class="material-symbols-outlined" style="color: var(--error-orange);">error</i>
+            <p><b>Database insertion error</b><br/>
+            Couldn't insert <b>${$("#inv_id").val()}</b>.</p>
+          `);
         } else if (response.status == "failed") {
-          $(".database-outcome").html("Failed to insert <b>" + $("#inv_name").val() + "</b>!! Please try again");
-          $(".database-outcome").css("color", "#f44336");
+          $(".database-outcome").html(`
+            <i class="material-symbols-outlined" style="color: var(--failed-red);">x_circle</i>
+            <p><b>Failed to insert database</b><br/>
+            Failed to insert <b>${$("#inv_id").val()}</b>!! Please try again.</p>
+          `);
+          $(".database-notify").show();
         }
       }, error: function (xhr, status, error) {
-        $(".database-outcome").html("Failed to insert <b>" + $("#inv_name").val() + "</b>!!<br/>"
-          + "Insert Error: " + xhr.responseText);
-        $(".database-outcome").css("color", "#f44336");
+        $(".database-outcome").html(`
+          <i class="material-symbols-outlined" style="color: var(--failed-red);">x_circle</i>
+          <p><b>Failed to insert database</b> Contact Admin<br/>
+          Insert Error: ${xhr.responseText}</p>
+        `);
+        $(".database-notify").show();
+        console.log("Edit Error: " + xhr.responseText);
       },
     });
   }
@@ -312,7 +327,7 @@ $(document).ready(function () {
       url: "./stock_manage/invio-retrieve_stock.php",
       type: "GET",
       data: {
-        searchInv: $("#search-input").val(),
+        searchInv: $("#search-input").val().trim(),
         sort: getSortOrder().sort,
         order: getSortOrder().order,
       },
@@ -329,10 +344,10 @@ $(document).ready(function () {
                       <td>Warning</td>
                       <td>
                         <button class="edit-record action-btn">
-                          <span class="material-symbols-outlined edit-icon">edit_square</span>&nbsp;Edit
+                          <i class="material-symbols-outlined edit-icon">edit_square</i>Edit
                         </button>
                         <button class="delete-record action-btn">
-                          <span class="material-symbols-outlined delete-icon">delete</span>Delete
+                          <i class="material-symbols-outlined delete-icon">delete</i>Delete
                         </button>
                       </td>
                     </tr>`;
@@ -409,10 +424,12 @@ $(document).ready(function () {
   // C, R, Update, D
   $(document).on("click", ".edit-record", function (e) {
     // Initiallize edit record form
+    $(".form-title").text("Edit Inventory Record");
     $("#inventory-form")[0].reset();
     $(".datetime-now").text(updateDateTime());
+    $(".database-notify").hide();
     $(".error-msg, .database-outcome").empty();
-    $("[name='clear-btn']").hide();
+    $(".clear-btn").hide();
     $(".insert-edit-btn").data("mode", "update").val("Save Edit");
     // Retrieve database record
     const inv_ID = $(this).closest(".stock-row").find(".select-box").val();
@@ -477,22 +494,39 @@ $(document).ready(function () {
       success: function (response) {
         if (response.status == "success") {
           $(".error-msg").empty();
-          $(".database-outcome").html(
-            "<b>" + $("#inv_name").val() + "</b> was successfully updated.",
-          );
-          $(".database-outcome").css("color", "#1B873E");
+          $(".database-outcome").html(`
+            <i class="material-symbols-outlined" style="color: var(--success-bright-green);">check_circle</i>
+            <p><b>Record updated successfully</b><br/>
+            <b>${$("#inv_id").val()}</b> was updated.</p>
+          `);
+          $(".database-notify").show();
+          $(".stock_record-overlay").delay(5000).fadeOut();  // Delay 5s before close
           displaySearchSort();
         } else if (response.status == "error") {
           validateShowError.call($editBtn);
+          $(".database-outcome").html(`
+            <i class="material-symbols-outlined" style="color: var(--error-orange);">error</i>
+            <p><b>Database modification error</b><br/>
+            Couldn't update <b>${$("#inv_id").val()}</b>.</p>
+          `);
+          $(".database-notify").show();
         } else if (response.status == "failed") {
-          $(".database-outcome").html("Failed to update <b>" + $("#inv_name").val() + "</b>!! Please try again");
-          $(".database-outcome").css("color", "#f44336");
+          $(".database-outcome").html(`
+            <i class="material-symbols-outlined" style="color: var(--failed-red);">x_circle</i>
+            <p><b>Failed to update database</b><br/>
+            Failed to update <b>${$("#inv_id").val()}</b>!! Please try again.</p>
+          `);
+          $(".database-notify").show();
         }
       },
       error: function (xhr, status, error) {
-        $(".database-outcome").html("Failed to update <b>" + $("#inv_name").val() + "</b>!!<br/>"
-          + "Edit Error: " + xhr.responseText);
-        $(".database-outcome").css("color", "#f44336");
+        $(".database-outcome").html(`
+          <i class="material-symbols-outlined" style="color: var(--failed-red);">x_circle</i>
+          <p><b>Failed to update database</b> Contact Admin<br/>
+          Edit Error: ${xhr.responseText}</p>
+        `);
+        $(".database-notify").show();
+        console.log("Edit Error: " + xhr.responseText);
       },
     });
   }

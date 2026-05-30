@@ -12,7 +12,7 @@
   <body>
     <?php include "./invio-header.php"; ?>
     <?php include "./invio-sidebar.php"; ?>
-    <?php require_once "./config.php"; ?>
+    <?php require_once "./db_config/config.php"; ?>
     <div class="ai-demand_forecast">
       <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end;">
         <div>
@@ -26,16 +26,19 @@
         </div>
       </div>
       <div style="display: flex; flex-direction: row; justify-content: space-around; margin-top: 20px;">
-        <div class="chart-container">
-          <p style="margin: 5px 20px 0px;"><b>Inventory Name</b></p>
-          <p style="margin: 0px 20px; font-size: 14px;">INV_ID: INV65495</p>
+        <div class="forecast-inventory">
+          <p style="margin: 5px 20px; font-weight: bold;" class="forecast-name">Inventory Name</p>
+          <p style="margin: 5px 20px; font-size: 14px;" class="forecast-id">ID: </p>
           <hr/>
-          <canvas id="forecast-chart"></canvas>
+          <div class="graph-container">
+            <canvas id="forecast-graph"></canvas>
+            <p class="graph-error"><!-- Error Message --></p>
+          </div>
         </div>
-        <div class="dashboard-panel">
-          <div tabindex="0">
-            <p class="panel-name">Prediction Accuracy</p>
-            <p style="font-size: 47px; font-weight: bold; color: #FF6600;">94.2%</p>
+        <div class="ai-panel">
+          <div tabindex="0"><!-- tabindex to make it clickable -->
+            <p class="ai-panel-title">Prediction Accuracy</p>
+            <p class="ai-panel-value" style="color: #FF6600;">94.2%</p>
             <div class="accuracy-progress">
               <span class="progress-bar"></span>
             </div>
@@ -44,15 +47,15 @@
             </p>
           </div>
           <div tabindex="0">
-            <p class="panel-name">Recommend Restock Date</p>
+            <p class="ai-panel-title">Recommend Restock Date</p>
             <div style="display: flex; flex-direction: row; align-items: center; gap: 10px;">
-              <p style="font-size: 47px; font-weight: bold;">14 OCT</p>
+              <p class="ai-panel-value">14 OCT</p>
               <div class="reorder-tag">URGENT</div>
             </div>
           </div>
           <div tabindex="0">
-            <p class="panel-name">Stockout Risk</p>
-            <p style="font-size: 47px; font-weight: bold; color: #ff983f;">MEDIUM</p>
+            <p class="ai-panel-title">Stockout Risk</p>
+            <p class="ai-panel-value" style="color: #ff983f;">MEDIUM</p>
             <div class="stockout-level">
               <span class="segment low"></span>
               <span class="segment medium"></span>
@@ -63,6 +66,11 @@
             </p>
           </div>
         </div>
+      </div>
+      <div style="width: 96%; height: 150px; margin: auto; margin-top: 15px; border: 1px solid #3C3E40; border-radius: 15px; padding: 10px; background-color: #2C2E30;">
+        <p style="font-size: 20px; display: flex; align-items: center;">
+          <i class="material-symbols-outlined" style="color: #FF6600;">cognition_2</i>&nbsp;Intelligence Summary
+        </p>
       </div>
     </div>
   </body>

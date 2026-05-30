@@ -11,15 +11,15 @@
     <style>
       span.sidebar-overlay{
         display: contents;
-        position: fixed;
+        position: fixed; top: 65px;
         width: 100%; height: 100%;
         background-color: #474e5d80;
         backdrop-filter: blur(2px);
         z-index: 1;
       }
-      div.sidebar-container{
-        position: fixed;
-        width: fit-content; height: 100%;
+      aside.sidebar-container{
+        position: fixed; top: 65px;
+        width: fit-content; height: calc(100vh - 60px);;
         z-index: 2;
       }
       label.menu-btn {
@@ -64,10 +64,10 @@
         transform-origin: left;
         transition: transform 0.5s linear;
       }
-      div.sidebar-container:has(#toggle:not(:checked)){
+      aside.sidebar-container:has(#toggle:not(:checked)){
         transform: translateX(-81%);
       }
-      div.sidebar-container{
+      aside.sidebar-container{
         transform: translateX(0);
         transform-origin: left;
         transition: transform 0.4s ease;
@@ -77,7 +77,7 @@
         flex-direction: column;
         justify-content: space-between;
         width: 250px; height: 100%;
-        padding-top: 10px;
+        padding: 10px 0px;
         background-color: #2C2E30;
       }
       div.menu-list a{
@@ -156,7 +156,7 @@
     </style>
     <script>
       $(document).ready(function(){
-        $(window).on("load scroll resize", function(){
+        /*$(window).on("load scroll resize", function(){
           // Sidebar top position change dynamically
           let header_bottom = $("header")[0].getBoundingClientRect().bottom;
           $(".sidebar-container").css("top", header_bottom + "px");
@@ -165,7 +165,7 @@
           // Sidebar height dynamically change (based on header visibility)
           let header_percent = (header_bottom / window.innerHeight) * 100;
           $(".sidebar-container").css("height", 100 - header_percent + "%");
-        });
+        });*/
         $("div.menu-list > a").each(function(){
           if(window.location.href.includes(this.href)){
             $(this).addClass("current");  // Only add .current for clicked <a>
@@ -198,7 +198,7 @@
   </head>
   <?php //include "./invio-sidebar.php"; ?>
   <span class="sidebar-overlay"></span>
-  <div class="sidebar-container">
+  <aside class="sidebar-container">
     <input type="checkbox" id="toggle" hidden/>
     <label class="menu-btn" for="toggle">
       <span class="menu-top"></span>
@@ -208,9 +208,9 @@
     <div class="sidebar-menu">
       <div class="menu-list" style="display: flex; flex-direction: column; align-items: center;">
         <a href="invio-stock_record.php"><i class="material-symbols-outlined">inventory</i>&nbsp;Stock Managment</a>
-        <a href="invio-procurement.php"><i class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</i>&nbsp;Procurement</a>
+        <a href="invio-purchase_procurement.php"><i class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</i>&nbsp;Procurement</a>
         <a href="invio-ai_forecast.php"><i class="bi bi-stars" style="font-size: 25px;"></i>&nbsp;AI Forecasting</a>
-        <a href="invio-report.php"><i class="material-symbols-outlined">bar_chart_4_bars</i>&nbsp;Report & Analytics</a>
+        <a href="invio-report_analytics.php"><i class="material-symbols-outlined">bar_chart_4_bars</i>&nbsp;Report & Analytics</a>
       </div>
       <div>
         <p class="tech-support">
@@ -233,5 +233,5 @@
         </fieldset>
       </div>
     </div>
-  </div>
+  </aside>
 </html>

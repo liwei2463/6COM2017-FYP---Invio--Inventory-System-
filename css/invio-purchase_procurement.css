@@ -1,0 +1,123 @@
+div.purchase_procurement {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  top: 12%;
+  width: 85%;
+  margin: auto;
+  border: none;
+}
+.refresh-supplier {
+  transform: rotate(0deg);
+}
+.refresh-supplier:active{
+  transform: rotate(360deg);
+  transition: transform 0.5s ease;
+}
+button#export-supplier {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #3C3E40;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #FFFAFA;
+  background-color: #2C2E30;
+}
+button#add-supplier {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #FFFAFA;
+  background-color: #FF6600;
+}
+button#add-supplier:hover {
+  box-shadow: 0px 10px 17px -10px #FF6600;
+}
+div.supplier-database {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: fit-content;
+  border: 1px solid #3C3E40;
+  border-radius: 15px;
+  padding: 10px 10px 0px;
+  background-color: #2C2E30;
+}
+/* Supplier Record Table */
+table.supplier-record {
+  position: relative;
+  width: 100%;
+  border-collapse: collapse;
+}
+.supplier-record th,
+.supplier-record td {
+  border-top: 2px solid #414345;
+  border-bottom: 2px solid #414345;
+  padding: 10px 10px;
+  text-align: left;
+}
+.supplier-record th {
+  color: #929292;
+  background: #343538;
+}
+.supplier-record td {
+  vertical-align: top;
+}
+.company-web {
+  font-weight: bold;
+  text-decoration: none;
+}
+a.company-web:hover {
+  text-decoration: underline;
+}
+a.company-web:visited {
+  color: #d99a6a;
+  text-decoration-color: #d99a6a;
+}
+.contact-person {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.contact-person > a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  font-weight: normal;
+  text-decoration: none;
+  color: #FFFAFA;
+}
+.contact-person > a:hover {
+  color: #FF983F;
+}
+button.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: none;
+  border-radius: 7px;
+  padding: 3px 7px;
+}
+button.action-btn:hover {
+  filter: brightness(0.8);
+}
+.action-btn > .edit-icon,
+.action-btn > .delete-icon {
+  font-size: 20px;
+}
+button.edit-supplier {
+  background-color: #68ADE5;
+}
+button.delete-supplier {
+  background-color: #FF2C2C;
+}

@@ -23,7 +23,8 @@
         break;
       case "exp_date":
         $result = checkExpDate($finalInput);
-        if(!empty($result)){ $error["exp_date"] = $result; }
+        // Excluded expiry date check when modify stock
+        if(!empty($result) && basename($_SERVER['PHP_SELF']) != "invio-modify_stock.php"){ $error["exp_date"] = $result; }
         break;
     }
   }
@@ -93,6 +94,8 @@
   function checkInvUnit($invUnit){
     if ($invUnit == null) {
       return "Please fill-in <b>Unit</b> for inventory!!";
+    } else if ($invUnit == "") {
+      return "<b>Unit</b> cannnot be empty!!";
     }
   }
   function checkExpDate($expDate){

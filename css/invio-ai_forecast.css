@@ -2,7 +2,7 @@ div.ai-demand_forecast{
   display: flex;
   flex-direction: column;
   gap: 10px;
-  position: relative; top: 15%;
+  position: relative; top: 12%;
   width: 85%;
   margin: auto;
   border: none;
@@ -46,25 +46,51 @@ i.search-icon{
   color: #FF6600;
 }
 
-/*Demand Forecasting Chart*/
-div.chart-container{
-  width: 70%; height: 35%;
+/*Demand Forecasting Graph*/
+div.forecast-inventory{
+  width: 70%;
   border: 1px solid #3C3E40;
   border-radius: 15px;
   background-color: #2C2E30;
 }
-canvas#forecast-chart{
+
+div.graph-container {
+  height: 55.8vh;
+  display: grid;
+  place-items: center;
+}
+
+.graph-container.has-error #forecast-graph {
+  display: none !important;
+}
+
+.graph-container.has-error .graph-error {
+  display: block;
+}
+
+.graph-error {
+  display: none;
+  margin: 15px;
+  font-size: 20px;
+  font-weight: bold;
+  color: red;
+}
+
+canvas#forecast-graph{
+  display: block;
   padding: 20px;
   background-color: transparent;
 }
-.dashboard-panel{
+
+div.ai-panel{
   display: flex;
   flex-direction: column;
   justify-content: space-between; 
+  /*order: -1;  Move to left*/
 }
 
-.dashboard-panel > div{
-  width: 350px; height: 150px;
+div.ai-panel > div{
+  width: 300px; height: 150px;
   border: 1px solid #3C3E40;
   border-left: 5px solid transparent;
   border-radius: 15px;
@@ -72,12 +98,18 @@ canvas#forecast-chart{
   background-color: #2C2E30;
 }
 
-.dashboard-panel > div:focus{
+div.ai-panel > div:hover{
   border-left: 5px solid #FF6600;
 }
 
-p.panel-name{
+p.ai-panel-title{
   font-size: 20px;
+}
+
+p.ai-panel-value{
+  margin: 12px 5px;
+  font-size: 50px;
+  font-weight: bold;
 }
 
 div.accuracy-progress{

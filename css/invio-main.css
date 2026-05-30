@@ -1,54 +1,52 @@
 :root {
-    /* https://www.bairesdev.com/tools/ai-colors  [hacker news] */
-    --close-warning: #f44336;
-    --primary-100:#FF6600;
-    --primary-200:#ff983f;
-    --primary-300:#ffffa1;
-    --accent-100:#F5F5F5;
-    --accent-200:#929292;
-    --text-100:#FFFFFF;
-    --text-200:#e0e0e0;
-    --bg-100:#1D1F21;
-    --black-1: #1c1b1a;
-    --black-2: #2A2827;
-    --bg-200:#2c2e30;
-    --bg-300:#444648;
-    --dark-grey-1: #3a3836;
-    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #FFFAFA;
-    background-color: #1D1F21;
+  /* https://www.bairesdev.com/tools/ai-colors  [hacker news] */
+  --close-warning: #f44336;
+  --primary-100: #FF6600;
+  --primary-200: #ff983f;
+  --primary-300: #ffffa1;
+  --accent-100: #F5F5F5;
+  --accent-200: #929292;
+  --text-100: #FFFFFF;
+  --text-200: #e0e0e0;
+  --bg-100: #1D1F21;
+  --black-1: #1c1b1a;
+  --black-2: #2A2827;
+  --bg-200: #2c2e30;
+  --bg-300: #444648;
+  --dark-grey-1: #3a3836;
+  --success-green: #1B873E;
+  --success-bright-green: #10B981;
+  --error-orange: #FF7900;
+  --failed-red: #F44336;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #FFFAFA;
+  background-color: #1D1F21;
 }
-
 *, *::before, *::after {
-    user-select: none;
-    box-sizing: border-box;
+  user-select: none;
+  box-sizing: border-box;
 }
-
-h1{
-    margin: 0px;
-    color: #ffffa1;
+h1 {
+  margin: 0px;
+  color: #ffffa1;
 }
-
 body, p {
-    margin: 0px;
-    padding: 0px;
+  margin: 0px;
+  padding: 0px;
 }
-
 a {
-    color: #ff983f;
-    font-weight: bold;
+  color: #ff983f;
+  font-weight: bold;
 }
-
-p{
-    width: fit-content;
+p {
+  width: fit-content;
+  line-height: 1;
 }
-
 input, button {
-    outline: none;
+  outline: none;
+  border: none;
 }
-
-/* For UI debug
+/*For UI debug
 * {
     border: 1px solid red;
-}
-*/
+}*/
