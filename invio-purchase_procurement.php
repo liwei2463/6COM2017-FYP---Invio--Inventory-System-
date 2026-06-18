@@ -19,7 +19,7 @@
           <h1>Supplier Network</h1>
           <p>Manage and monitor global procurement partnerships.</p>
         </div>
-        <div style="display: flex; justify-content: space-between; gap: 10px;">
+        <div style="display: flex; justify-content: space-between; gap: 15px;">
           <button id="export-supplier"><i class="material-symbols-outlined">file_export</i>Export Data</button>
           <button id="add-supplier"><i class="material-symbols-outlined">add_2</i>Add Supplier</button>
         </div>
@@ -67,6 +67,82 @@
               </td>
               <td>
                 Bayan Lepas, Penang<br/>
+                Lead Time: 2 days<br/>
+                (Order -> Receive)
+              </td>
+              <td style="text-align: center;">
+                <select name="inv_unit" id="inv_unit">
+                  <option value=""></option>
+                  <option value="onreview">On Review</option>
+                  <option value="active">Active</option>
+                  <option value="archive">Archive</option>
+                  <option value="blacklist">Blacklisted</option>
+                </select>
+              </td>
+              <td style="text-align: center; vertical-align: middle;">
+                <button class="edit-supplier action-btn">
+                  <i class="material-symbols-outlined edit-icon">edit_square</i>Edit
+                </button>
+                <button class="delete-supplier action-btn">
+                  <i class="material-symbols-outlined delete-icon">delete</i>Delete
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="." class="company-web">7-Eleven Malaysia Holdings Berhad.</a>
+              </td>
+              <td>
+                <div class="contact-person">
+                  <p style="margin-bottom: 5px; font-size: 17px; font-weight: bold;">PIC Name</p>
+                  <a href="mailto:abcdefghij@gmail.com">
+                    <i class="material-symbols-outlined" style="font-size: inherit;">mail</i>abcdefghij@gmail.com
+                  </a>
+                  <a href="tel:+60123456789">
+                    <i class="material-symbols-outlined" style="font-size: inherit;">phone</i>+60123456789
+                  </a>
+                </div>
+              </td>
+              <td>
+                Kulim, Kedah<br/>
+                Lead Time: 3 days<br/>
+                (Order -> Receive)
+              </td>
+              <td style="text-align: center;">
+                <select name="inv_unit" id="inv_unit">
+                  <option value=""></option>
+                  <option value="onreview">On Review</option>
+                  <option value="active">Active</option>
+                  <option value="archive">Archive</option>
+                  <option value="blacklist">Blacklisted</option>
+                </select>
+              </td>
+              <td style="text-align: center; vertical-align: middle;">
+                <button class="edit-supplier action-btn">
+                  <i class="material-symbols-outlined edit-icon">edit_square</i>Edit
+                </button>
+                <button class="delete-supplier action-btn">
+                  <i class="material-symbols-outlined delete-icon">delete</i>Delete
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <a href="." class="company-web">Oil & Gas Hibiscuss Petroleum Berhad</a>
+              </td>
+              <td>
+                <div class="contact-person">
+                  <p style="margin-bottom: 5px; font-size: 17px; font-weight: bold;">PIC Name</p>
+                  <a href="mailto:abcdefghij@gmail.com">
+                    <i class="material-symbols-outlined" style="font-size: inherit;">mail</i>abcdefghij@gmail.com
+                  </a>
+                  <a href="tel:+60123456789">
+                    <i class="material-symbols-outlined" style="font-size: inherit;">phone</i>+60123456789
+                  </a>
+                </div>
+              </td>
+              <td>
+                Subangjaya, Kuala Lumpur<br/>
                 Lead Time: 5 days<br/>
                 (Order -> Receive)
               </td>

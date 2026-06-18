@@ -29,9 +29,10 @@
     }
   }
   if (isset($_FILES["inv_image"])) {
-    $result = checkInvImage($_FILES["inv_image"]);
-    if(!empty($result)){ $error["inv_image"] = $result; }
+    $result = checkInvImage($_FILES["inv_image"] ?? null);  // Check uploaded image
   }
+  if (!empty($result)) { $error["inv_image"] = $result; }
+
   $error = array_filter($error ?? []);  // Remove empty value in array
   // Insert basename not validation, no need echo just check $error
   if(basename($_SERVER['PHP_SELF']) == "invio-validation.php"){

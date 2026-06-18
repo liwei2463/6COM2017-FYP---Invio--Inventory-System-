@@ -22,12 +22,10 @@
         $stmt->bind_param("s", $like);
         $stmt->execute();
         $result = $stmt->get_result();
-        if ($result->num_rows > 0) {
-            while ($record = $result->fetch_object()) {
-                $delImgs[] = $record->inv_image1;
-                $delImgs[] = $record->inv_image2;
-                $delImgs[] = $record->inv_image3;
-            }
+        if ($record = $result->fetch_object()) {
+            $delImgs[] = $record->inv_image1;
+            $delImgs[] = $record->inv_image2;
+            $delImgs[] = $record->inv_image3;
         }
     }
     $sql = "DELETE FROM Inventory WHERE inv_id IN ('" . implode("', '", $escDelIDs) . "')";

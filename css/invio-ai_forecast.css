@@ -11,7 +11,6 @@ div.ai-demand_forecast{
 div.forecast-input{
   display: flex;
   position: relative;
-  float: left;
   width: fit-content; height: fit-content;
   border-radius: 12px;
   padding: 5px;
@@ -24,6 +23,9 @@ input.search-forecast{
   font-size: 17px; color: #F5F5F5;
   background-color: transparent;
   outline: none;
+}
+input::-webkit-calendar-picker-indicator {
+    display: none !important;
 }
 i.clear-input{
   display: none;
@@ -58,28 +60,13 @@ div.graph-container {
   height: 55.8vh;
   display: grid;
   place-items: center;
+  padding: 20px;
 }
 
-.graph-container.has-error #forecast-graph {
-  display: none !important;
-}
-
-.graph-container.has-error .graph-error {
-  display: block;
-}
-
-.graph-error {
-  display: none;
+.graph-status{
   margin: 15px;
   font-size: 20px;
   font-weight: bold;
-  color: red;
-}
-
-canvas#forecast-graph{
-  display: block;
-  padding: 20px;
-  background-color: transparent;
 }
 
 div.ai-panel{
@@ -120,7 +107,7 @@ div.accuracy-progress{
 span.progress-bar{
   display: block;
   height: 100%;
-  width: 94.2%; /* progress percentage */
+  width: 84.06%; /* progress percentage */
   background-color: #FF6600;
   border-radius: 12px;
 }

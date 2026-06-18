@@ -133,7 +133,7 @@ label.multi-selc-btn {
   background: #3fe7d9;
 }
 #multi-select:checked + .multi-selc-btn .face_on {
-  transform: rotateY(-180deg);
+  transform: translateY(-2px) rotateX(360deg);
 }
 .multi-selc-btn .face_off {
   /* OFF face(hidden initally) */
@@ -148,6 +148,7 @@ button#multi-delete {
   border: none;
   border-radius: 10px;
   padding: 1px 10px;
+  font-size: 15px;
   font-weight: bold;
   background-color: #FF2C2C;
 }
@@ -412,6 +413,7 @@ div.database-notify{
   border-radius: 12px;
   padding: 15px 10px;
   background-color: #444648;
+  z-index: 999;
 }
 div.database-outcome{
   display: flex;
@@ -494,4 +496,5 @@ div.deleted-msg {
   text-align: center;
   color: #51B054;
   background-color: #f0f0f0;
+  z-index: 999;
 }

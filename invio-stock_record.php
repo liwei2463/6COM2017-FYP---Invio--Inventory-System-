@@ -74,8 +74,8 @@
 									<th>ID</th>
 									<th class="inv-head" data-column="inv_name" data-order="">Inventory<span class='order-icon'></span>
 									</th>
-									<th>Sales + Balance</th>
-									<th>Status</th>
+									<th>Position</th>
+									<th>Balance</th>
 									<th>Action</th>
 								</tr>
 							</thead>
@@ -93,8 +93,8 @@
 			<form method="POST" id="inventory-form">
 				<div style="display: flex; justify-content: space-between; align-items: center; padding: 15px 15px 0px;">
 					<h2 style="margin: 0;" class="form-title"></h2>
-					<span class="material-symbols-outlined close-btn" onclick="$('.stock_record-overlay').hide();"
-						title="Close">close</span>
+					<span class="material-symbols-outlined close-btn"
+						onclick="$('.stock_record-overlay').hide().stop(true, true).fadeOut();" title="Close">close</span>
 				</div>
 				<hr style="border: none; height: 2px; background-color: #404143;" />
 				<div style="display: grid; grid-template-columns: fit-content auto minmax(0, 1fr); gap: 10px 15px; padding: 0px 25px 20px;">

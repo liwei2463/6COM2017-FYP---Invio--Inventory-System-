@@ -30,20 +30,9 @@
                     "create_date" => date("d M Y, H:i", strtotime($record->create_date)),
                     "expiry_date" => $record->expiry_date,
                     "expiry_date_format" => date("d M Y", strtotime($record->expiry_date))];
-            /*$html .= "<tr class='stock-row'>
-                        <td><input type='checkbox' class='select-box' name='checked[]' value='$record->inv_id' disabled/></td>
-                        <td>$record->inv_id</td>
-                        <td>$record->inv_name</td>
-                        <td>$record->inv_balance / $record->inv_total</td>
-                        <td>Warning</td>
-                        <td>Delete</td>
-                    </tr>";*/
         }
     }else{
         $data = ["no_found" => ($searchInv == "")? "No records found!!":"No results found for <b>\"$searchInv\"</b>"];
-        /*$html .= "<tr><td colspan='6' style='text-align: left;'>" . 
-                    (($searchInv == "")? "No records found!!":"No results found for <b>\"$searchInv\"</b>") .
-                "</td></tr>";*/
     }
     echo json_encode(["record" => $data, "summary" => "<p>{$result->num_rows} record(s) returned.</p>"]);
     $result->free();

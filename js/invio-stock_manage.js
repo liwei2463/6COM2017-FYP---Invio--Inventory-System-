@@ -113,24 +113,24 @@ $(document).ready(function () {
     $(".error-msg").empty();
     let formData = new FormData();
     if (!$(this).is(":submit")) {
-      $("#inventory-form :input").each(function(){
-        if($(this).val().trim().length > 0){
-          if($(this).attr("type") == "file"){  // If file, append each image file
-            for(let i = 0; i < this.files.length; i++){
-              if(this.files[i].size > 10 * 1024 * 1024){ // Special validation Limit 10MB
-                alert(`File "${this.files[i].name}" is too large!! Please re-upload.`);
-                $(this).val(""); syncPreviewButtons();  // Clear the input
-                break; // Stop the loop
-              }
-              formData.append($(this).attr("name"), this.files[i]);
+      if ($(this).attr("type") == "file") {  // If file, append each image file
+        if ($(this)[0].files.length > 0) {
+          for (let i = 0; i < this.files.length; i++) {
+            if (this.files[i].size > 10 * 1024 * 1024) { // Special validation Limit 10MB
+              alert(`File "${this.files[i].name}" is too large!! Please re-upload.`);
+              $(this).val(""); syncPreviewButtons();  // Clear the input
+              break; // Stop the loop
             }
-          }else{
-            formData.append($(this).attr("name"), $(this).val());
+            formData.append($(this).attr("name"), this.files[i]);
           }
         }
-      });
-    }else{  // submit button is clicked
-      $("#inventory-form :input").each(function(){
+      } else {
+        if ($(this).val().trim().length > 0) {
+          formData.append($(this).attr("name"), $(this).val());
+        }
+      }
+    } else {  // submit button is clicked
+      $("#inventory-form :input").each(function () {
         if(this.type == "file"){
           $.each(this.files, (i, file) => formData.append(this.name, file));
         }else{
@@ -138,6 +138,7 @@ $(document).ready(function () {
         }
       });
     }
+    // for (const [key, value] of formData.entries()) { console.log(key, value); }  // For debug
     if (formData != null) {
       $.ajax({
         url: "./stock_manage/invio-validation.php",
@@ -231,7 +232,7 @@ $(document).ready(function () {
             <b>${$("#inv_id").val()}</b> was inserted.</p>
           `);
           $(".database-notify").show();
-          $(".stock_record-overlay").delay(5000).fadeOut();  // Delay 5s before close
+          $(".stock_record-overlay").delay(3000).fadeOut();  // Delay 5s before close
           displaySearchSort();
         } else if (response.status == "error") {
           validateShowError.call($insertBtn);
@@ -269,7 +270,7 @@ $(document).ready(function () {
     }
     $(this).css("width", "auto"); // Search bar width change dynamically
     $(this).css("width", this.scrollWidth + "px");
-    displaySearchSort();
+    debouncedSearchInv();
   });
   $(".clear-input").on("click", function (e) {
     $("#search-input").val("");
@@ -322,6 +323,16 @@ $(document).ready(function () {
     }
     return config;
   }
+  function debounce(func, delay) {  // Debounce Search Function
+    let timeout;
+    return function (...args) {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => {
+        func.apply(this, args);
+      }, delay);
+    };
+  }
+  let debouncedSearchInv = debounce(displaySearchSort, 400);
   function displaySearchSort() {
     $.ajax({
       url: "./stock_manage/invio-retrieve_stock.php",
@@ -340,8 +351,9 @@ $(document).ready(function () {
                           name="checked[]" value="${item.inv_id}" disabled/></td>
                       <td>${item.inv_id}</td>
                       <td>${item.inv_name}</td>
+                      <td>S${Math.floor(Math.random()*(5-1+1))+1} 
+                        R${Math.floor(Math.random()*(4-1+1))+1}:C${Math.floor(Math.random()*(3-1+1))+1}</td>
                       <td>${item.inv_balance} / ${item.inv_total}</td>
-                      <td>Warning</td>
                       <td>
                         <button class="edit-record action-btn">
                           <i class="material-symbols-outlined edit-icon">edit_square</i>Edit
@@ -500,7 +512,7 @@ $(document).ready(function () {
             <b>${$("#inv_id").val()}</b> was updated.</p>
           `);
           $(".database-notify").show();
-          $(".stock_record-overlay").delay(5000).fadeOut();  // Delay 5s before close
+          $(".stock_record-overlay").delay(3000).fadeOut();  // Delay 5s before close
           displaySearchSort();
         } else if (response.status == "error") {
           validateShowError.call($editBtn);

@@ -14,15 +14,18 @@
     <?php include "./invio-sidebar.php"; ?>
     <?php require_once "./db_config/config.php"; ?>
     <div class="ai-demand_forecast">
-      <div style="display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end;">
+      <div style="width: 1270px; display: flex; flex-direction: row; justify-content: space-between; align-items: flex-end;">
         <div>
           <h1>AI Demand Forecasting</h1>
           <p>Predictive analysis powered by INVIO Intelligence Engines.</p>
         </div>
         <div class="forecast-input">
-          <input type="text" class="search-forecast" id="search-forecast" placeholder="Forecast Inventory"/>
+          <input list="srch-forecast-lst" class="search-forecast" id="search-forecast" placeholder="Forecast Inventory"/>
           <i class="material-symbols-outlined clear-input">close</i>
           <i class="material-symbols-outlined search-icon">search</i>
+          <datalist id="srch-forecast-lst">
+            <option value=""></option>
+          </datalist>
         </div>
       </div>
       <div style="display: flex; flex-direction: row; justify-content: space-around; margin-top: 20px;">
@@ -32,13 +35,13 @@
           <hr/>
           <div class="graph-container">
             <canvas id="forecast-graph"></canvas>
-            <p class="graph-error"><!-- Error Message --></p>
+            <p class="graph-status"></p>
           </div>
         </div>
         <div class="ai-panel">
           <div tabindex="0"><!-- tabindex to make it clickable -->
             <p class="ai-panel-title">Prediction Accuracy</p>
-            <p class="ai-panel-value" style="color: #FF6600;">94.2%</p>
+            <p class="ai-panel-value" style="color: #FF6600;">84.06%</p>
             <div class="accuracy-progress">
               <span class="progress-bar"></span>
             </div>

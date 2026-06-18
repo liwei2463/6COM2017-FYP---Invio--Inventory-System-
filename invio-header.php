@@ -15,7 +15,7 @@
         position: fixed;
         width: 100%;
         border-bottom: 2px solid #3C3E40;
-        background-color: transparent;
+        background-color: #242323;
         z-index: 999;
         transition: top 0.3s;
       }

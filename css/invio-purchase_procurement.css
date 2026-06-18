@@ -16,7 +16,7 @@ div.purchase_procurement {
   transition: transform 0.5s ease;
 }
 button#export-supplier {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 5px;
   border: 1px solid #3C3E40;
@@ -27,8 +27,12 @@ button#export-supplier {
   color: #FFFAFA;
   background-color: #2C2E30;
 }
+button#export-supplier:active {
+  color: #2C2E30;
+  background-color: #FFFAFA;
+}
 button#add-supplier {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 5px;
   border: none;

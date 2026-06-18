@@ -19,15 +19,21 @@
           <h1>Performance Overview</h1>
           <p>Visualizing real-time inventory and sales velocity across all channels.</p>
         </div>
-        <button id="export-report"><i class="material-symbols-outlined">file_export</i>Export PDF</button>
+        <div style="display: flex; justify-content: space-between; gap: 15px;">
+          <button id="export-report"><i class="material-symbols-outlined">file_export</i>Export PDF</button>
+          <select name="report-type" id="report-type" style="outline: none;">
+            <option value="daily" selected>Daily</option>
+            <!-- <option value="weekly">Weekly</option> -->
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+          </select>
+        </div>
       </div>
       <div class="report-panel">
         <div>
           <div class="report-panel-headline">
             <i class="material-symbols-outlined report-panel-icon" style="color: #FF6600; background-color: #FF660033;">payments</i>
-            <div class="report-tag" style="color: #34D399; background-color: #34D39933;">
-              +12.5%
-            </div>
+            <div class="report-tag" style="color: #34D399; background-color: #34D39933;">+XX.X%</div>
           </div>
           <p class="report-panel-title">Total Sales</p>
           <p class="report-panel-value total_sales">RM 1,284,500</p>
@@ -50,17 +56,21 @@
             </div>
           </div>
           <p class="report-panel-title">Stock Turnover</p>
-          <p class="report-panel-value">5.8 X</p>
+          <p class="report-panel-value">5.8×</p>
         </div>
-        <div style="position: relative; background-color: #FF6600;">
+        <div style="position: relative; background-color: #FF6600;" class="top-sales_panel">
           <p class="report-panel-title" style="color: #FFE0BF;">Top Selling Item</p>
-          <p class="report-panel-value top_sales_product">Aspirin</p>
-          <p style="color: #FFE0BF;" class="top_sales_quantity">4,200 units this month</p>
-          <i class="material-symbols-outlined top-sell-crown">crown</i>
+          <p class="report-panel-value top-sales_product">Aspirin</p>
+          <p style="color: #FFE0BF;" class="top-sales_quantity">4,200 units this month</p>
         </div>
       </div>
-      <div class="report-chart">
-        
+      <div class="chart-container">
+        <div style="width:70%; height:400px; display: grid; place-items: center;">
+          <canvas id="report-bar" style="background-color: transparent;"></canvas>
+        </div>
+        <div style="width:30%; height:400px;">
+          <canvas id="report-pie" style="background-color: transparent;"></canvas>
+        </div>
       </div>
     </div>
   </body>

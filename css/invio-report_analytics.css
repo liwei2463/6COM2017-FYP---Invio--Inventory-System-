@@ -1,27 +1,47 @@
 div.report_analytics{
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  position: relative; top: 12%;
+  gap: 20px;
+  position: relative; top: 10%;
   width: 85%;
   margin: auto;
   border: none;
 }
 button#export-report{
   display: flex; align-items: center;
-  border: none;
+  gap: 5px;
+  border: 1px solid #3C3E40;
   border-radius: 10px;
   padding: 8px 12px;
   font-size: 17px; font-weight: bold;
   color: #FFFAFA;
+  background-color: #2C2E30;
+}
+button#export-report:active {
+  color: #2C2E30;
+  background-color: #FFFAFA;
+}
+#report-type{
+  display: flex;
+  align-items: center;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 5px 8px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #FFFAFA;
   background-color: #FF6600;
+}
+#report-type:focus {
+  border: 2px solid #FF6600;
+  color: #FF6600;
+  background-color: #FFFAFA;
 }
 div.report-panel{
   display: flex;
   flex-direction: row;
   justify-content: space-between; 
   gap: 20px;
-  margin-top: 15px;
 }
 div.report-panel > div{
   flex: 1 1 0;  /* divs grow equally, shrink equally (have equal width) */
@@ -61,10 +81,48 @@ p.report-panel-value{
   font-weight: bold;
   color: #FFFAFA;
 }
-i.top-sell-crown{
+p.top-sales_product{
+  line-height: 1.3;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.top-sales_panel{
+  position: relative;
+  z-index: 0;
+}
+.top-sales_panel::after {
+  content: "crown";
+  font-family: "Material Symbols Outlined";
   position: absolute;
-  bottom: 0; right: 0;
+  bottom: -10px;
+  right: 0;
   font-size: 95px;
   color: #fb802e;
   transform: rotate(-30deg);
+  z-index: -1;
+}
+div.chart-container{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 20px;
+}
+div.chart-container > div{
+  border: 1px solid #3C3E40;
+  border-radius: 15px;
+  padding: 15px;
+  background-color: #2C2E30;
+}
+
+@media print {  /* Settings in Print... */
+  @page {
+    size: landscape;  /* Automatically switches the layout to Landscape */
+    margin: 0;        /* Forces browser print margins to 0 (None) */
+  }
+  * {  /* Force => [checked] Background Graphics */
+    -webkit-print-color-adjust: exact !important;  /* For Chrome, Safari, Edge */
+    print-color-adjust: exact !important;          /* Standard / Firefox */
+  }
 }
